@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1d14" />
+      <stop offset="65%" stop-color="#111412" />
+      <stop offset="100%" stop-color="#0b0d0c" />
+    </radialGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3a978" />
+      <stop offset="50%" stop-color="#b47546" />
+      <stop offset="100%" stop-color="#6f4326" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <path
+    d="M112 318 A152 152 0 1 1 400 318"
+    fill="none"
+    stroke="url(#copper)"
+    stroke-width="14"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+  <path
+    d="M158 342 L158 188 L256 286 L354 188 L354 342"
+    fill="none"
+    stroke="url(#copper)"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="256" cy="366" r="14" fill="#9fb49f" />
+</svg>

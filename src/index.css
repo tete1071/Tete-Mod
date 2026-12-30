@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0b0d0c;
+  --color-surface: #141715;
+  --color-surface-elevated: #1a1e1c;
+  --color-surface-hover: #212624;
+  --color-sage: #9fb49f;
+  --color-sage-soft: #b2c5b2;
+  --color-sage-dark: #252c26;
+  --color-copper: #c4885a;
+  --color-copper-dark: #6f462b;
+  --color-amber-glow: #e09c60;
+}
+
+:root {
+  color-scheme: dark;
+  --mola-bg: #0b0d0c;
+  --mola-surface: #141715;
+  --mola-surface-2: #1c201e;
+  --mola-border: rgba(255, 255, 255, 0.07);
+  --mola-accent: #9fb49f;
+  --mola-accent-ink: #0f1510;
+  --mola-copper: #c4885a;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--mola-bg);
+    color: #f4f2ee;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+/* Accent color theme overrides controlled via data-accent on root */
+[data-accent="sage"] {
+  --mola-accent: #9fb49f;
+  --mola-accent-ink: #0f1510;
+}
+[data-accent="copper"] {
+  --mola-accent: #d29463;
+  --mola-accent-ink: #1a1008;
+}
+[data-accent="ice"] {
+  --mola-accent: #93b7c8;
+  --mola-accent-ink: #0a151b;
+}
+[data-accent="amber"] {
+  --mola-accent: #e0b872;
+  --mola-accent-ink: #1b1305;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth bronze active chip glow matching Mola Drive aesthetic */
+.mola-chip-active {
+  background: linear-gradient(135deg, rgba(164, 108, 69, 0.42), rgba(50, 34, 24, 0.72));
+  border-color: rgba(212, 152, 106, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 198, 0.22);
+  color: #fff6ee;
+}
+
+.mola-card {
+  background: linear-gradient(180deg, rgba(28, 31, 29, 0.92), rgba(18, 20, 19, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.mola-card-interactive {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+.mola-card-interactive:hover {
+  border-color: rgba(212, 152, 106, 0.32);
+}
+.mola-card-interactive:active {
+  transform: scale(0.985);
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-anim {
+  transform-origin: bottom center;
+  animation: eq-bar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-anim {
+    animation: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

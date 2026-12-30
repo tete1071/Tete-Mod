@@ -1,0 +1,6 @@
+{
+  "name": "Mola Drive",
+  "description": "Canlı TV, M3U oynatıcı, internet radyosu, Türkçe müzik, dijital kadranlar ve yolculuk asistanı ile araç içi medya ve gösterge paneli.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
