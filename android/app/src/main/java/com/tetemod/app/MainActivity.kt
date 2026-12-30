@@ -33,7 +33,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        hideSystemBars()
 
         val bgColor = ContextCompat.getColor(this, R.color.obsidian)
         val root = FrameLayout(this).apply {
@@ -118,6 +117,7 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
                 webView.visibility = View.GONE
+                hideSystemBars()
             }
 
             override fun onHideCustomView() {
@@ -126,6 +126,7 @@ class MainActivity : AppCompatActivity() {
                 customViewCallback?.onCustomViewHidden()
                 customViewCallback = null
                 webView.visibility = View.VISIBLE
+                showSystemBars()
             }
         }
     }
@@ -152,6 +153,12 @@ class MainActivity : AppCompatActivity() {
         controller.hide(WindowInsetsCompat.Type.systemBars())
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
+
+    private fun showSystemBars() {
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.show(WindowInsetsCompat.Type.systemBars())
     }
 
     override fun onDestroy() {

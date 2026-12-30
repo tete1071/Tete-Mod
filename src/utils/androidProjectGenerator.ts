@@ -126,7 +126,7 @@ function buildManifest(): string {
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:exported="true"
-            android:screenOrientation="sensorLandscape"
+            android:screenOrientation="unspecified"
             android:theme="@style/Theme.TeteMod">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
