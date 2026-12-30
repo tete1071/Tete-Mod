@@ -633,7 +633,7 @@ private class TeteWebPresentation(
             webViewClient = WebViewClient()
             webChromeClient = object : WebChromeClient() {
                 override fun onPermissionRequest(request: PermissionRequest?) {
-                    request?.grant(request.resources)
+                    request?.let { it.grant(it.resources) }
                 }
             }
             loadUrl(url)

@@ -188,7 +188,7 @@ class TeteSurfaceHomeScreen(
 
         if (carContext.carAppApiLevel >= 2) {
             val mapActions = ActionStrip.Builder()
-                .addAction(Action.PAN)
+                .addAction(Action.Builder(Action.PAN).build())
                 .build()
             builder.setMapActionStrip(mapActions)
             builder.setPanModeListener { _ -> }

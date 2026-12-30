@@ -31,7 +31,24 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon 2>&1 | tee gradle-build.log
+
+      - name: Show Gradle errors on failure
+        if: failure()
+        working-directory: android
+        run: |
+          if [ -f gradle-build.log ]; then
+            echo "### Gradle Build Error" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            grep -E "^(e:|FAILURE:|> |Caused by:|Execution failed)" gradle-build.log | head -n 40 >> "$GITHUB_STEP_SUMMARY" || tail -n 40 gradle-build.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            FIRST_ERR=$(grep -E "^(e:|> Could not|> Task .* FAILED|FAILURE:)" gradle-build.log | head -n 3 | tr '\n' ' ')
+            if [ -n "$FIRST_ERR" ]; then
+              echo "::error::${FIRST_ERR}"
+            fi
+          fi
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk TeteMod.apk
