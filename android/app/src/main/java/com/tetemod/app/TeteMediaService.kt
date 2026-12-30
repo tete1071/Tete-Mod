@@ -13,6 +13,14 @@ import androidx.media3.session.MediaSession
 
 class TeteMediaService : MediaLibraryService() {
 
+    companion object {
+        const val ACTION_STOP = "com.tetemod.app.ACTION_STOP"
+        @Volatile
+        var currentTitle: String = ""
+        @Volatile
+        var isPlayingStream: Boolean = false
+    }
+
     private var player: ExoPlayer? = null
     private var mediaSession: MediaLibrarySession? = null
 
@@ -30,6 +38,15 @@ class TeteMediaService : MediaLibraryService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            player?.stop()
+            currentTitle = ""
+            isPlayingStream = false
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         val url = intent?.getStringExtra("stream_url")
         val title = intent?.getStringExtra("stream_title") ?: "Tete Mod Canlı"
 
@@ -49,6 +66,8 @@ class TeteMediaService : MediaLibraryService() {
 
     private fun playStream(url: String, title: String) {
         val exo = player ?: return
+        currentTitle = title
+        isPlayingStream = true
         val item = MediaItem.Builder()
             .setUri(Uri.parse(url))
             .setMediaMetadata(
@@ -78,6 +97,8 @@ class TeteMediaService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        currentTitle = ""
+        isPlayingStream = false
         mediaSession?.run {
             player.release()
             release()
