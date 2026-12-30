@@ -486,7 +486,7 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'mola-drive-kanallar.m3u';
+    a.download = 'tete-mod-kanallar.m3u';
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -109,7 +109,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         >
           <img
             src={APP_ASSETS.heroEmblem}
-            alt="Mola Drive"
+            alt="Tete Mod"
             className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-[1.02] transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/42 to-black/15" />

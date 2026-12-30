@@ -36,7 +36,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 }) => {
   const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
   const [androidUrl, setAndroidUrl] = useState(() =>
-    typeof window !== 'undefined' ? window.location.origin : 'https://moladrive.app'
+    typeof window !== 'undefined' ? window.location.origin : 'https://tetemod.app'
   );
   const [exportingZip, setExportingZip] = useState(false);
 

@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import http from 'http';
 import net from 'net';
 import path from 'path';
@@ -10,7 +11,11 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
-const isProd = process.env.NODE_ENV === 'production';
+const distDir = path.resolve(__dirname, 'dist');
+const hasDistBuild = fs.existsSync(path.join(distDir, 'index.html'));
+const isProd =
+  process.env.NODE_ENV === 'production' ||
+  (hasDistBuild && process.env.DISABLE_HMR !== 'true');
 
 const app = express();
 app.use(express.json({limit: '2mb'}));
@@ -94,7 +99,7 @@ function rewriteHlsManifest(manifest: string, baseUrl: URL): string {
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ok: true, app: 'Mola Drive'});
+  res.json({ok: true, app: 'Tete Mod'});
 });
 
 // Proxy for fetching remote M3U/M3U8 playlist files (bypasses browser CORS)
@@ -111,7 +116,7 @@ app.get('/api/m3u-proxy', async (req, res) => {
     const upstream = await fetch(target.toString(), {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; MolaDrive/1.0; +https://moladrive.app)',
+        'User-Agent': 'Mozilla/5.0 (compatible; TeteMod/1.0; +https://tetemod.app)',
         Accept: '*/*',
       },
       redirect: 'follow',
@@ -253,7 +258,7 @@ app.get('/api/music/search', async (req, res) => {
   const limit = Math.min(30, Math.max(4, Number(req.query.limit) || 16));
   try {
     const apiUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=TR&media=music&entity=song&limit=${limit}`;
-    const response = await fetch(apiUrl, {headers: {'User-Agent': 'MolaDrive/1.0'}});
+    const response = await fetch(apiUrl, {headers: {'User-Agent': 'TeteMod/1.0'}});
     if (!response.ok) {
       res.status(response.status).json({error: 'Müzik araması başarısız.'});
       return;
@@ -287,7 +292,7 @@ app.get('/api/radio/search', async (req, res) => {
       params.set('countrycode', 'TR');
     }
     const apiUrl = `https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`;
-    const response = await fetch(apiUrl, {headers: {'User-Agent': 'MolaDrive/1.0'}});
+    const response = await fetch(apiUrl, {headers: {'User-Agent': 'TeteMod/1.0'}});
     if (!response.ok) {
       res.status(response.status).json({error: 'Radyo araması başarısız.'});
       return;
@@ -310,7 +315,7 @@ app.get('/api/prayer-times', async (req, res) => {
       Number.isFinite(lat) && Number.isFinite(lon) && lat !== 0 && lon !== 0
         ? `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=13`
         : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Turkey&method=13`;
-    const response = await fetch(apiUrl, {headers: {'User-Agent': 'MolaDrive/1.0'}});
+    const response = await fetch(apiUrl, {headers: {'User-Agent': 'TeteMod/1.0'}});
     if (!response.ok) {
       res.status(response.status).json({error: 'Namaz vakitleri alınamadı.'});
       return;
@@ -333,7 +338,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
@@ -341,11 +345,11 @@ async function startServer() {
   }
 
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Mola Drive server running on http://0.0.0.0:${PORT}`);
+    console.log(`Tete Mod server running on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Mola Drive server:', err);
+  console.error('Failed to start Tete Mod server:', err);
   process.exit(1);
 });

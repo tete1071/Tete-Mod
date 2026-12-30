@@ -17,7 +17,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MolaDrive"
+rootProject.name = "TeteMod"
 include(":app")
 `;
 }
@@ -45,11 +45,11 @@ function buildAppGradle(): string {
 }
 
 android {
-    namespace = "com.moladrive.app"
+    namespace = "com.tetemod.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.moladrive.app"
+        applicationId = "com.tetemod.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -110,7 +110,7 @@ function buildManifest(): string {
         android:allowBackup="true"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MolaDrive"
+        android:theme="@style/Theme.TeteMod"
         android:usesCleartextTraffic="true">
 
         <!-- Tells Android Auto this app declares media + car template capabilities -->
@@ -127,7 +127,7 @@ function buildManifest(): string {
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:exported="true"
             android:screenOrientation="sensorLandscape"
-            android:theme="@style/Theme.MolaDrive">
+            android:theme="@style/Theme.TeteMod">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -172,7 +172,7 @@ function buildStrings(appUrl: string): string {
   const safeUrl = appUrl.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mola Drive</string>
+    <string name="app_name">Tete Mod</string>
     <string name="default_web_url">${safeUrl}</string>
 </resources>
 `;
@@ -192,7 +192,7 @@ function buildColors(): string {
 function buildThemes(): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MolaDrive" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.TeteMod" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/obsidian</item>
         <item name="android:statusBarColor">@color/obsidian</item>
         <item name="android:navigationBarColor">@color/obsidian</item>
@@ -202,7 +202,7 @@ function buildThemes(): string {
 }
 
 function buildMainActivity(): string {
-  return `package com.moladrive.app
+  return `package com.tetemod.app
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -239,7 +239,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Keep car screen awake while Mola Drive is open
+        // Keep car screen awake while Tete Mod is open
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemBars()
 
@@ -293,7 +293,7 @@ class MainActivity : AppCompatActivity() {
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
         settings.cacheMode = WebSettings.LOAD_DEFAULT
-        settings.userAgentString = settings.userAgentString + " MolaDriveAndroid/1.0"
+        settings.userAgentString = settings.userAgentString + " TeteModAndroid/1.0"
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
@@ -332,7 +332,7 @@ class MainActivity : AppCompatActivity() {
         val input = EditText(this)
         input.setText(prefs.getString("web_url", getString(R.string.default_web_url)))
         AlertDialog.Builder(this)
-            .setTitle("Mola Drive Sunucu Adresi")
+            .setTitle("Tete Mod Sunucu Adresi")
             .setView(input)
             .setPositiveButton("Kaydet ve Aç") { _, _ ->
                 val url = input.text.toString().trim()
@@ -375,7 +375,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 function buildCarAppService(): string {
-  return `package com.moladrive.app
+  return `package com.tetemod.app
 
 import android.content.Intent
 import androidx.car.app.CarAppService
@@ -465,7 +465,7 @@ class MolaHomeScreen(carContext: CarContext) : Screen(carContext) {
 
         return ListTemplate.Builder()
             .setSingleList(items)
-            .setTitle("Mola Drive")
+            .setTitle("Tete Mod")
             .setHeaderAction(Action.APP_ICON)
             .build()
     }
@@ -482,7 +482,7 @@ class MolaHomeScreen(carContext: CarContext) : Screen(carContext) {
 }
 
 function buildMediaService(): string {
-  return `package com.moladrive.app
+  return `package com.tetemod.app
 
 import android.content.Intent
 import android.net.Uri
@@ -522,7 +522,7 @@ class MolaMediaService : MediaLibraryService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val url = intent?.getStringExtra("stream_url")
-        val title = intent?.getStringExtra("stream_title") ?: "Mola Drive Canlı"
+        val title = intent?.getStringExtra("stream_title") ?: "Tete Mod Canlı"
         if (!url.isNullOrBlank()) {
             playStream(url, title)
         }
@@ -536,7 +536,7 @@ class MolaMediaService : MediaLibraryService() {
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(title)
-                    .setArtist("Mola Drive")
+                    .setArtist("Tete Mod")
                     .build()
             )
             .build()
@@ -563,12 +563,12 @@ class MolaMediaService : MediaLibraryService() {
 }
 
 function buildReadme(appUrl: string): string {
-  return `# Mola Drive — Android Studio & Android Auto Projesi
+  return `# Tete Mod — Android Studio & Android Auto Projesi
 
 Bu proje kişisel deneme ve araç içi test amaçlı hazırlanmıştır.
 
 ## İçindekiler
-- **MainActivity.kt**: Mola Drive web uygulamasını (\`${appUrl}\`) tam ekran yatay, ekranı açık tutan, GPS/mikrofon/video destekli WebView içinde açar.
+- **MainActivity.kt**: Tete Mod web uygulamasını (\`${appUrl}\`) tam ekran yatay, ekranı açık tutan, GPS/mikrofon/video destekli WebView içinde açar.
 - **MolaCarAppService.kt**: Android Auto \`CarAppService\` şablonu (araç ekranında canlı radyo listesini gösterir ve başlatır).
 - **MolaMediaService.kt**: Arka planda HLS / MP3 radyo akışlarını ExoPlayer (Media3) ile oynatır ve Android Auto direksiyon/medya tuşlarına bağlanır.
 
@@ -582,7 +582,7 @@ Bu proje kişisel deneme ve araç içi test amaçlı hazırlanmıştır.
 1. Telefonda **Ayarlar → Bağlı Cihazlar → Android Auto** bölümünü aç.
 2. En alttaki **Sürüm** satırına 10 kez dokunarak **Geliştirici Modunu** aç.
 3. Sağ üstteki üç noktadan **Geliştirici ayarları → Bilinmeyen kaynaklar** seçeneğini işaretle.
-4. Telefonu arabaya bağla → **Mola Drive** Android Auto uygulama listesinde görünür.
+4. Telefonu arabaya bağla → **Tete Mod** Android Auto uygulama listesinde görünür.
 5. **Canlı TV / M3U / Kadranlar** tam ekran arayüzünü doğrudan telefondan, tabletten veya Android tabanlı multimedya cihazından açmak için normal uygulama simgesine dokun (uzun basarak sunucu adresini istediğin zaman değiştirebilirsin).
 
 ## Notlar
@@ -593,7 +593,7 @@ Bu proje kişisel deneme ve araç içi test amaçlı hazırlanmıştır.
 
 export async function downloadAndroidStudioZip(appUrl: string): Promise<void> {
   const zip = new JSZip();
-  const root = zip.folder('MolaDrive-AndroidStudio');
+  const root = zip.folder('TeteMod-AndroidStudio');
   if (!root) return;
 
   root.file('settings.gradle.kts', buildSettingsGradle());
@@ -604,7 +604,7 @@ export async function downloadAndroidStudioZip(appUrl: string): Promise<void> {
   const app = root.folder('app');
   if (!app) return;
   app.file('build.gradle.kts', buildAppGradle());
-  app.file('proguard-rules.pro', '# Mola Drive release proguard rules\n');
+  app.file('proguard-rules.pro', '# Tete Mod release proguard rules\n');
 
   const main = app.folder('src/main');
   if (!main) return;
@@ -615,7 +615,7 @@ export async function downloadAndroidStudioZip(appUrl: string): Promise<void> {
   main.file('res/values/colors.xml', buildColors());
   main.file('res/values/themes.xml', buildThemes());
 
-  const pkg = main.folder('java/com/moladrive/app');
+  const pkg = main.folder('java/com/tetemod/app');
   if (!pkg) return;
   pkg.file('MainActivity.kt', buildMainActivity());
   pkg.file('MolaCarAppService.kt', buildCarAppService());
@@ -625,7 +625,7 @@ export async function downloadAndroidStudioZip(appUrl: string): Promise<void> {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'MolaDrive-AndroidStudio.zip';
+  a.download = 'TeteMod-AndroidStudio.zip';
   a.click();
   URL.revokeObjectURL(url);
 }
