@@ -155,31 +155,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             CANLI TV &amp; M3U
           </p>
           <div className="rounded-[24px] bg-[#171719] border border-white/6 divide-y divide-white/6 overflow-hidden">
-            <div className="flex items-center justify-between gap-4 p-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-2xl bg-[#272729] flex items-center justify-center text-white shrink-0">
-                  <Tv className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-base font-semibold text-white">Sunucu proxy modu</p>
-                  <p className="text-xs text-white/55">
-                    CORS hatası veren M3U/HLS yayınlarını otomatik yönlendir
-                  </p>
-                </div>
+            <div className="flex items-center gap-4 p-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#272729] flex items-center justify-center text-white shrink-0">
+                <Tv className="w-5 h-5" />
               </div>
-              <button
-                type="button"
-                onClick={() => onUpdate({useStreamProxy: !settings.useStreamProxy})}
-                className={`w-12 h-7 rounded-full transition relative shrink-0 cursor-pointer ${
-                  settings.useStreamProxy ? 'bg-[var(--mola-accent)]' : 'bg-white/15'
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${
-                    settings.useStreamProxy ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
+              <div className="min-w-0">
+                <p className="text-base font-semibold text-white">Doğrudan yayın (sunucusuz)</p>
+                <p className="text-xs text-white/55">
+                  Backend gerektirmez; GitHub Pages, Netlify ve Vercel’de ücretsiz çalışır
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center justify-between gap-4 p-4">

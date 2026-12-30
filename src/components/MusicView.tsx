@@ -63,7 +63,9 @@ export const MusicView: React.FC<MusicViewProps> = ({
     setLoading(true);
     setError(null);
     try {
-      const resp = await fetch(`/api/music/search?q=${encodeURIComponent(query)}&limit=16`);
+      const resp = await fetch(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&country=TR&media=music&entity=song&limit=16`
+      );
       if (!resp.ok) throw new Error('Arama başarısız');
       const data = (await resp.json()) as {
         results?: Array<{

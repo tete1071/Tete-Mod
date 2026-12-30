@@ -79,11 +79,19 @@ export const RadioView: React.FC<RadioViewProps> = ({
     setSearchingOnline(true);
     setActivePreset(presetId);
     try {
-      const sp = new URLSearchParams();
-      if (params.q) sp.set('q', params.q);
-      if (params.country) sp.set('country', params.country);
-      if (params.tag) sp.set('tag', params.tag);
-      const resp = await fetch(`/api/radio/search?${sp.toString()}`);
+      const sp = new URLSearchParams({
+        limit: '30',
+        hidebroken: 'true',
+        order: 'clickcount',
+        reverse: 'true',
+      });
+      if (params.q) sp.set('name', params.q);
+      else if (params.tag) sp.set('tag', params.tag);
+      else if (params.country) sp.set('countrycode', params.country);
+      else sp.set('countrycode', 'TR');
+      const resp = await fetch(
+        `https://de1.api.radio-browser.info/json/stations/search?${sp.toString()}`
+      );
       if (!resp.ok) return;
       const rows = (await resp.json()) as Array<{
         stationuuid?: string;

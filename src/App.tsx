@@ -305,19 +305,23 @@ export default function App() {
 
   const handleRefreshPlaylist = async (playlist: M3UPlaylist) => {
     if (!playlist.sourceUrl) return;
-    const resp = await fetch(`/api/m3u-proxy?url=${encodeURIComponent(playlist.sourceUrl)}`);
-    if (!resp.ok) return;
-    const text = await resp.text();
-    const parsed = parseM3U(text, playlist.id, playlist.name, playlist.sourceUrl);
-    if (parsed.length === 0) return;
-    setTvChannels((prev) => [...parsed, ...prev.filter((c) => c.playlistId !== playlist.id)]);
-    setPlaylists((prev) =>
-      prev.map((p) =>
-        p.id === playlist.id
-          ? {...p, channelCount: parsed.length, updatedAt: new Date().toISOString()}
-          : p
-      )
-    );
+    try {
+      const resp = await fetch(playlist.sourceUrl);
+      if (!resp.ok) return;
+      const text = await resp.text();
+      const parsed = parseM3U(text, playlist.id, playlist.name, playlist.sourceUrl);
+      if (parsed.length === 0) return;
+      setTvChannels((prev) => [...parsed, ...prev.filter((c) => c.playlistId !== playlist.id)]);
+      setPlaylists((prev) =>
+        prev.map((p) =>
+          p.id === playlist.id
+            ? {...p, channelCount: parsed.length, updatedAt: new Date().toISOString()}
+            : p
+        )
+      );
+    } catch {
+      // direct CORS fetch failed; ignore silently during background refresh
+    }
   };
 
   const handleUploadLocalAudio = (files: FileList | null) => {

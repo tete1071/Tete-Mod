@@ -56,11 +56,11 @@ export const TripView: React.FC<TripViewProps> = ({
     const load = async () => {
       setPrayerLoading(true);
       try {
-        const params =
+        const apiUrl =
           telemetry.lat && telemetry.lon
-            ? `lat=${telemetry.lat}&lon=${telemetry.lon}`
-            : `city=${encodeURIComponent(settings.selectedCity)}`;
-        const resp = await fetch(`/api/prayer-times?${params}`);
+            ? `https://api.aladhan.com/v1/timings?latitude=${telemetry.lat}&longitude=${telemetry.lon}&method=13`
+            : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(settings.selectedCity)}&country=Turkey&method=13`;
+        const resp = await fetch(apiUrl);
         if (!resp.ok) return;
         const json = (await resp.json()) as {
           data?: {

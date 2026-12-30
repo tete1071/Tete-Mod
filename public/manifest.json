@@ -1,17 +1,17 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Tete Mod",
   "short_name": "Tete Mod",
   "description": "Canlı TV, M3U oynatıcı, internet radyosu, Türkçe müzik, dijital kadranlar ve yolculuk asistanı.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0d0c",
   "theme_color": "#0b0d0c",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

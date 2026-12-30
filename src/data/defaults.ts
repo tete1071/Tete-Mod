@@ -7,13 +7,20 @@ import type {
   TVChannel,
 } from '../types';
 
+import heroEmblemImg from '../assets/images/mola_hero_emblem_1798634738819.jpg';
+import vinylTurntableImg from '../assets/images/card_vinyl_turntable_1798634738813.jpg';
+import vintageRadioImg from '../assets/images/card_vintage_radio_1798634738416.jpg';
+import liveTvImg from '../assets/images/card_live_tv_1798634738169.jpg';
+import gaugeClusterImg from '../assets/images/card_gauge_cluster_1798634740092.jpg';
+import tripRouteImg from '../assets/images/card_trip_route_1798634740122.jpg';
+
 export const APP_ASSETS = {
-  heroEmblem: '/src/assets/images/mola_hero_emblem_1798634738819.jpg',
-  vinylTurntable: '/src/assets/images/card_vinyl_turntable_1798634738813.jpg',
-  vintageRadio: '/src/assets/images/card_vintage_radio_1798634738416.jpg',
-  liveTv: '/src/assets/images/card_live_tv_1798634738169.jpg',
-  gaugeCluster: '/src/assets/images/card_gauge_cluster_1798634740092.jpg',
-  tripRoute: '/src/assets/images/card_trip_route_1798634740122.jpg',
+  heroEmblem: heroEmblemImg,
+  vinylTurntable: vinylTurntableImg,
+  vintageRadio: vintageRadioImg,
+  liveTv: liveTvImg,
+  gaugeCluster: gaugeClusterImg,
+  tripRoute: tripRouteImg,
 };
 
 export const DEFAULT_RADIO_STATIONS: RadioStation[] = [

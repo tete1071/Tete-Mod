@@ -156,7 +156,6 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
     }
 
     const rawUrl = activeChannel.url;
-    const playUrl = shouldProxy ? `/api/stream-proxy?url=${encodeURIComponent(rawUrl)}` : rawUrl;
     const isHlsUrl =
       /\.m3u8(\?|$)/i.test(rawUrl) ||
       /master|playlist|index|live/i.test(rawUrl.toLowerCase());
@@ -171,7 +170,7 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
         backBufferLength: 30,
       });
       hlsRef.current = hls;
-      hls.loadSource(playUrl);
+      hls.loadSource(rawUrl);
       hls.attachMedia(video);
 
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -190,9 +189,7 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
           if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
             setStatus('error');
             setErrorMsg(
-              shouldProxy
-                ? 'Yayın kaynağı yanıt vermiyor veya bölge kısıtlamalı olabilir.'
-                : 'Tarayıcı CORS nedeniyle yayını açamadı. "Proxy ile dene" butonuna basabilirsin.'
+              'Bu yayın şu anda tarayıcıda açılamadı (CORS, bölge kısıtı veya çevrimdışı olabilir). "Doğrudan aç" düğmesini deneyebilirsin.'
             );
           } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
             hls.recoverMediaError();
@@ -205,11 +202,11 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
         }
       });
     } else if (video.canPlayType('application/vnd.apple.mpegurl') || !isHlsUrl) {
-      video.src = playUrl;
+      video.src = rawUrl;
       if (isPlaying) {
         video.play().catch(() => {
           setStatus('error');
-          setErrorMsg('Yayın başlatılamadı. Proxy modunu deneyin veya bağlantıyı kontrol edin.');
+          setErrorMsg('Yayın başlatılamadı. Bağlantıyı kontrol edin veya "Doğrudan aç" düğmesini deneyin.');
         });
       }
     } else {
@@ -293,10 +290,9 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
     setFormSuccess(null);
     setFormLoading(true);
     try {
-      const resp = await fetch(`/api/m3u-proxy?url=${encodeURIComponent(url)}`);
+      const resp = await fetch(url);
       if (!resp.ok) {
-        const errData = await resp.json().catch(() => ({error: 'Liste alınamadı.'}));
-        throw new Error(errData.error || 'Liste indirilemedi.');
+        throw new Error(`Sunucu yanıtı: HTTP ${resp.status}`);
       }
       const text = await resp.text();
       const id = `pl-${Date.now().toString(36)}`;
@@ -319,7 +315,11 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
       setFormSuccess(`${parsed.length} kanal "${name}" paketinden eklendi.`);
       onSelectChannel(parsed[0]);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Paket eklenemedi.');
+      setFormError(
+        err instanceof Error
+          ? `${err.message} (CORS engeli varsa listeyi indirip "Dosya yükle" ile ekleyebilirsin.)`
+          : 'Paket eklenemedi.'
+      );
     } finally {
       setFormLoading(false);
     }
@@ -337,10 +337,9 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
 
     setFormLoading(true);
     try {
-      const resp = await fetch(`/api/m3u-proxy?url=${encodeURIComponent(trimmed)}`);
+      const resp = await fetch(trimmed);
       if (!resp.ok) {
-        const errData = await resp.json().catch(() => ({error: 'Liste alınamadı.'}));
-        throw new Error(errData.error || 'Liste indirilemedi.');
+        throw new Error(`Liste indirilemedi (HTTP ${resp.status}).`);
       }
       const text = await resp.text();
       const id = `pl-${Date.now().toString(36)}`;
@@ -523,9 +522,7 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
               if (activeChannel) {
                 setStatus('error');
                 setErrorMsg(
-                  shouldProxy
-                    ? 'Yayın şu anda ulaşılamaz durumda veya bölge kısıtlamalı.'
-                    : 'Yayın doğrudan açılamadı. "Proxy ile dene" seçeneğini deneyin.'
+                  'Yayın şu anda tarayıcıda açılamadı (CORS, bölge kısıtı veya çevrimdışı olabilir).'
                 );
               }
             }}
@@ -576,22 +573,13 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
               <p className="text-base font-medium text-white mb-1">{activeChannel.name}</p>
               <p className="text-xs sm:text-sm text-white/70 max-w-md mb-4">{errorMsg}</p>
               <div className="flex flex-wrap items-center justify-center gap-2">
-                {!shouldProxy && (
-                  <button
-                    type="button"
-                    onClick={() => setRetryWithProxy(true)}
-                    className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--mola-accent)] text-[var(--mola-accent-ink)] hover:opacity-90 transition cursor-pointer"
-                  >
-                    Proxy ile dene
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => {
                     setRetryWithProxy((p) => !p);
                     window.setTimeout(() => onTogglePlay(), 100);
                   }}
-                  className="px-4 py-2 rounded-full text-xs font-medium bg-white/10 text-white hover:bg-white/15 transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--mola-accent)] text-[var(--mola-accent-ink)] hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Tekrar dene
@@ -622,12 +610,6 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
                   <span>{status === 'playing' ? 'CANLI' : 'HAZIR'}</span>
                   <span aria-hidden="true">·</span>
                   <span className="truncate">{activeChannel.group}</span>
-                  {shouldProxy && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="text-[#e0b872]">Proxy</span>
-                    </>
-                  )}
                 </div>
                 <p className="text-base sm:text-lg font-display font-semibold text-white truncate">
                   {activeChannel.name}
@@ -956,7 +938,8 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
                   className="w-full h-11 px-4 rounded-xl bg-[#1c201e] border border-white/10 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[var(--mola-accent)]/60"
                 />
                 <p className="text-[11px] text-white/45">
-                  Listeler sunucu üzerinden güvenli şekilde indirilir; tarayıcı CORS engeline takılmaz.
+                  Açık M3U bağlantıları doğrudan indirilir. CORS engeli olan özel listeleri
+                  indirip “Dosya yükle” veya “Metin yapıştır” ile ekleyebilirsin.
                 </p>
                 <button
                   type="submit"
@@ -1083,27 +1066,12 @@ export const LiveTVView: React.FC<LiveTVViewProps> = ({
               </div>
             </div>
 
-            {/* Playback options */}
-            <div className="flex items-center justify-between gap-4 py-3 px-4 rounded-2xl bg-black/30 border border-white/6">
-              <div>
-                <p className="text-sm font-medium text-white">Varsayılan proxy modu</p>
-                <p className="text-[11px] text-white/50">
-                  CORS hatası veren yayınları sunucu üzerinden yönlendir
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onToggleProxy}
-                className={`w-12 h-7 rounded-full transition relative cursor-pointer ${
-                  useStreamProxy ? 'bg-[var(--mola-accent)]' : 'bg-white/15'
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${
-                    useStreamProxy ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
+            {/* Static mode note */}
+            <div className="py-3 px-4 rounded-2xl bg-black/30 border border-white/6">
+              <p className="text-xs text-white/60 leading-relaxed">
+                Tete Mod sunucusuz (statik) modda çalışır — GitHub Pages, Vercel ve Netlify’da
+                ücretsiz yayınlanır.
+              </p>
             </div>
 
             {/* Saved playlists list */}
